@@ -8,19 +8,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val LightColorScheme = lightColorScheme(
-    primary = DeepBlue,
+    primary = DeepRed,
     onPrimary = Color.White,
-    secondary = SkyBlue,
+    secondary = CrimsonRed,
+    tertiary = BloodOrange,
     background = SurfaceLight,
-    surface = SurfaceLight
+    surface = SurfaceLight,
+    onBackground = DeepRed,
+    onSurface = DeepRed
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = SkyBlue,
-    onPrimary = NightNavy,
-    secondary = DeepBlue,
+    primary = CrimsonRed,
+    onPrimary = DarkMaroon,
+    secondary = DeepRed,
+    tertiary = BloodOrange,
     background = SurfaceDark,
-    surface = SurfaceDark
+    surface = SurfaceDark,
+    onBackground = CrimsonRed,
+    onSurface = CrimsonRed
 )
 
 @Composable
