@@ -1,10 +1,51 @@
+# IntelliJ / Android Studio
 *.iml
-.gradle/
-/local.properties
 /.idea/
-.DS_Store
+
+# Gradle
+.gradle/
+build/
 /build
+
+# Local configuration
+/local.properties
+local.properties
+
+# Android Studio captures
 /captures
+
+# External native build
 .externalNativeBuild
 .cxx
+
+# Keystore files
 *.jks
+*.keystore
+
+# Built application files
+*.apk
+*.aar
+*.aab
+*.ap_
+*.dex
+
+# Log files
+*.log
+
+# Google Services
+google-services.json
+
+# Kotlin
+*.kotlin_module
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+
+# Node / npm
+node_modules/
+npm-debug.log*
+yarn-error.log*
