@@ -4,7 +4,6 @@ import com.example.weather.core.domain.model.DailyForecast
 import com.example.weather.core.domain.model.Weather
 import com.example.weather.core.domain.repository.WeatherRepository
 import com.example.weather.core.network.WeatherApiService
-import com.example.weather.core.network.di.WeatherApiKey
 import com.example.weather.feature.today.data.mapper.toDomain
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -13,14 +12,13 @@ import javax.inject.Singleton
 
 @Singleton
 class TodayWeatherRepositoryImpl @Inject constructor(
-    private val apiService: WeatherApiService,
-    @WeatherApiKey private val apiKey: String
+    private val apiService: WeatherApiService
 ) : WeatherRepository {
 
     override suspend fun getCurrentWeather(cityName: String): Result<Weather> =
         withContext(Dispatchers.IO) {
             runCatching {
-                apiService.getCurrentWeather(cityName, apiKey).toDomain()
+                apiService.getCurrentWeather(cityName).toDomain()
             }
         }
 

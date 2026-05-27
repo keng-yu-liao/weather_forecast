@@ -92,7 +92,10 @@ fun TodayWeatherScreen(
                                 stats = listOf(
                                     WeatherStat("Feels Like", "${weather.feelsLike.toInt()}°C"),
                                     WeatherStat("Humidity", "${weather.humidity}%"),
-                                    WeatherStat("Wind", "${weather.windSpeed} m/s")
+                                    WeatherStat("Wind", "${weather.windSpeed} m/s"),
+                                    WeatherStat("Pressure", "${weather.pressure} hPa"),
+                                    WeatherStat("Low", "${weather.tempMin.toInt()}°C"),
+                                    WeatherStat("High", "${weather.tempMax.toInt()}°C")
                                 ),
                                 modifier = Modifier.padding(vertical = 24.dp, horizontal = 12.dp)
                             )

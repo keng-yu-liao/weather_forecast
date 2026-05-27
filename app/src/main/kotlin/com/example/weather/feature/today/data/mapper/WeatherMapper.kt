@@ -8,9 +8,16 @@ fun WeatherResponseDto.toDomain(): Weather = Weather(
     countryCode = sys.country,
     temperature = main.temp,
     feelsLike = main.feelsLike,
+    tempMin = main.tempMin,
+    tempMax = main.tempMax,
+    pressure = main.pressure,
     humidity = main.humidity,
     windSpeed = wind.speed,
+    windDeg = wind.deg,
+    visibility = visibility,
     description = weather.firstOrNull()?.description ?: "",
     iconCode = weather.firstOrNull()?.icon ?: "01d",
+    sunrise = sys.sunrise,
+    sunset = sys.sunset,
     timestamp = timestamp
 )

@@ -5,5 +5,6 @@ data class DailyForecast(
     val minTemp: Double,
     val maxTemp: Double,
     val iconCode: String,
-    val description: String
+    val description: String,
+    val precipitationProbability: Double
 )

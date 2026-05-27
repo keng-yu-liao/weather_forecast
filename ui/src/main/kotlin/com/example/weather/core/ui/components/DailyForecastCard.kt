@@ -25,6 +25,7 @@ fun DailyForecastCard(
     minTemp: Double,
     maxTemp: Double,
     description: String,
+    precipitationProbability: Double = 0.0,
     modifier: Modifier = Modifier
 ) {
     val dayLabel = SimpleDateFormat("EEE, d MMM", Locale.getDefault())
@@ -44,6 +45,14 @@ fun DailyForecastCard(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.weight(1f)
             )
+            if (precipitationProbability > 0.0) {
+                Text(
+                    text = "${(precipitationProbability * 100).toInt()}%",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(Modifier.width(4.dp))
+            }
             WeatherIcon(iconCode = iconCode, size = 40.dp, contentDescription = description)
             Spacer(Modifier.width(8.dp))
             Text(

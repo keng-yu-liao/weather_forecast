@@ -20,7 +20,8 @@ fun ForecastResponseDto.toDailyForecasts(): List<DailyForecast> {
                 minTemp = dayItems.minOf { it.main.tempMin },
                 maxTemp = dayItems.maxOf { it.main.tempMax },
                 iconCode = representative.weather.firstOrNull()?.icon ?: "01d",
-                description = representative.weather.firstOrNull()?.description ?: "Unavailable"
+                description = representative.weather.firstOrNull()?.description ?: "Unavailable",
+                precipitationProbability = dayItems.maxOf { it.pop }
             )
         }
         .sortedBy(DailyForecast::date)

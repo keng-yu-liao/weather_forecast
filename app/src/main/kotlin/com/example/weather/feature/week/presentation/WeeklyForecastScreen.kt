@@ -78,7 +78,8 @@ fun WeeklyForecastScreen(
                             iconCode = forecast.iconCode,
                             minTemp = forecast.minTemp,
                             maxTemp = forecast.maxTemp,
-                            description = forecast.description
+                            description = forecast.description,
+                            precipitationProbability = forecast.precipitationProbability
                         )
                     }
                 }

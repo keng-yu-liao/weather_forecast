@@ -5,6 +5,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -17,8 +18,20 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient =
+    fun provideApiKeyInterceptor(@WeatherApiKey apiKey: String): Interceptor = Interceptor { chain ->
+        val original = chain.request()
+        val url = original.url.newBuilder()
+            .addQueryParameter("appid", apiKey)
+            .addQueryParameter("units", "metric")
+            .build()
+        chain.proceed(original.newBuilder().url(url).build())
+    }
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(apiKeyInterceptor: Interceptor): OkHttpClient =
         OkHttpClient.Builder()
+            .addInterceptor(apiKeyInterceptor)
             .addInterceptor(
                 HttpLoggingInterceptor().apply {
                     level = HttpLoggingInterceptor.Level.BASIC
