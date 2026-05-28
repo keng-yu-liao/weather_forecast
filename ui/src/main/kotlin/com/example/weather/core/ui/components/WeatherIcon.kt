@@ -15,7 +15,7 @@ fun WeatherIcon(
     contentDescription: String = "Weather icon"
 ) {
     AsyncImage(
-        model = "https://openweathermap.org/img/wn/${iconCode}@2x.png",
+        model = "https://openweathermap.org/img/wn/${iconCode}@4x.png",
         contentDescription = contentDescription,
         modifier = modifier.size(size)
     )

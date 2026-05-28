@@ -88,17 +88,25 @@ fun TodayWeatherScreen(
                             style = MaterialTheme.typography.titleMedium
                         )
                         Card(modifier = Modifier.fillMaxWidth()) {
-                            WeatherStatRow(
-                                stats = listOf(
-                                    WeatherStat("Feels Like", "${weather.feelsLike.toInt()}°C"),
-                                    WeatherStat("Humidity", "${weather.humidity}%"),
-                                    WeatherStat("Wind", "${weather.windSpeed} m/s"),
-                                    WeatherStat("Pressure", "${weather.pressure} hPa"),
-                                    WeatherStat("Low", "${weather.tempMin.toInt()}°C"),
-                                    WeatherStat("High", "${weather.tempMax.toInt()}°C")
-                                ),
-                                modifier = Modifier.padding(vertical = 24.dp, horizontal = 12.dp)
-                            )
+                            Column(
+                                modifier = Modifier.padding(vertical = 24.dp, horizontal = 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(24.dp)
+                            ) {
+                                WeatherStatRow(
+                                    stats = listOf(
+                                        WeatherStat("Feels Like", "${weather.feelsLike.toInt()}°C"),
+                                        WeatherStat("Humidity", "${weather.humidity}%"),
+                                        WeatherStat("Pressure", "${weather.pressure} hPa")
+                                    )
+                                )
+                                WeatherStatRow(
+                                    stats = listOf(
+                                        WeatherStat("Wind", "${weather.windSpeed} m/s"),
+                                        WeatherStat("Low", "${weather.tempMin.toInt()}°C"),
+                                        WeatherStat("High", "${weather.tempMax.toInt()}°C")
+                                    )
+                                )
+                            }
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         Button(
