@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+.gradle-user-home/
+build/
+**/build/
+
+# Local configuration
+local.properties
+
+# Gradle wrapper (keep gradlew scripts, ignore jar)
+gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store

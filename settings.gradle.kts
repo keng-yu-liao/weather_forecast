@@ -16,5 +16,9 @@ dependencyResolutionManagement {
 rootProject.name = "WeatherForecastApp"
 include(
     ":app",
-    ":ui"
+    ":core",
+    ":ui",
+    ":feature:cities",
+    ":feature:today",
+    ":feature:week"
 )

@@ -76,4 +76,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(project(":ui"))
+    implementation(project(":core"))
+    implementation(project(":feature:cities"))
+    implementation(project(":feature:today"))
+    implementation(project(":feature:week"))
 }
