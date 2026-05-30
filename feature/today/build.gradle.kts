@@ -42,4 +42,7 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(project(":core"))
     implementation(project(":ui"))
+    testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
